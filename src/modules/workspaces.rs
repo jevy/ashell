@@ -383,14 +383,14 @@ impl Workspaces {
                         let show = match self.config.visibility_mode {
                             WorkspaceVisibilityMode::All => true,
                             WorkspaceVisibilityMode::MonitorSpecific => {
-                                monitor_name
-                                    .unwrap_or_else(|| &w.monitor)
-                                    .contains(&w.monitor)
+                                w.monitor.is_empty()
+                                    || monitor_name.unwrap_or_else(|| &w.monitor) == &w.monitor
                                     || !outputs.has_name(&w.monitor)
                             }
-                            WorkspaceVisibilityMode::MonitorSpecificExclusive => monitor_name
-                                .unwrap_or_else(|| &w.monitor)
-                                .contains(&w.monitor),
+                            WorkspaceVisibilityMode::MonitorSpecificExclusive => {
+                                w.monitor.is_empty()
+                                    || monitor_name.unwrap_or_else(|| &w.monitor) == &w.monitor
+                            }
                         };
 
                         if show {
